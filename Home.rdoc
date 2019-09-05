@@ -1,0 +1,18 @@
+Добро пожаловать в Wiki по Parser.
+
+
+
+        //Создаем новывй парсер, передаем адрес сайта, с которого будет парсить
+        Parser parser = new Parser("https://www.gismeteo.ru/weather-moscow-4368/now/");
+        //Загружаем код страницы
+        parser.Parse();
+
+        //Получаем нужный нам элемент
+        String weatherValue =  parser.GetText("span[class=nowvalue__text_l]");
+        //И ещё один
+        String weatherDescription = parser.GetText("div[class=now__desc]");
+
+        //Выводим полученную информацию
+        System.out.println("Сейчас в Москве: " + weatherValue + ". " + weatherDescription);
+
+Таким образом можно легко спарсить необходимый сайт и получить любую нужную информацию с помощью маленького, но полезного класса.
